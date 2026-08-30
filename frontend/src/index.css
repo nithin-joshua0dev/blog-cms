@@ -1,0 +1,354 @@
+/* =========================
+   GLOBAL
+========================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4f4f5;
+  color: #222;
+}
+
+button {
+  font-family: inherit;
+}
+
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.header h1 {
+  font-size: 40px;
+  color: #222;
+}
+
+
+/* =========================
+   CREATE BUTTON
+========================= */
+
+.create-btn {
+  background-color: #6c2bd9;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.create-btn:hover {
+  background-color: #5420aa;
+}
+
+
+/* =========================
+   FORM
+========================= */
+
+.form-container {
+  background-color: white;
+  padding: 30px;
+  margin-bottom: 40px;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.form-container h2 {
+  margin-bottom: 25px;
+}
+
+.form-container form {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-container label {
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.form-container input,
+.form-container textarea {
+  padding: 13px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+  font-family: inherit;
+}
+
+.form-container textarea {
+  resize: vertical;
+}
+
+.form-container input:focus,
+.form-container textarea:focus {
+  outline: none;
+  border-color: #6c2bd9;
+}
+
+
+/* =========================
+   FORM BUTTONS
+========================= */
+
+.form-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.submit-btn {
+  background-color: #6c2bd9;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.submit-btn:hover {
+  background-color: #5420aa;
+}
+
+.cancel-btn {
+  background-color: #ddd;
+  color: #222;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.cancel-btn:hover {
+  background-color: #bbb;
+}
+
+
+/* =========================
+   ERROR
+========================= */
+
+.error {
+  color: #d32f2f;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+
+/* =========================
+   POSTS GRID
+========================= */
+
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  margin-top: 20px;
+}
+
+
+/* =========================
+   POST CARD
+========================= */
+
+.post-card {
+  background-color: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+
+  display: flex;
+  flex-direction: column;
+}
+
+.post-card h2 {
+  margin-bottom: 12px;
+  font-size: 24px;
+}
+
+.post-card p {
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 20px;
+
+  /* Limit long text */
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+
+/* =========================
+   POST BUTTONS
+========================= */
+
+.read-btn,
+.edit-btn,
+.delete-btn {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-right: 6px;
+  margin-top: auto;
+}
+
+.read-btn {
+  background-color: #222;
+  color: white;
+}
+
+.read-btn:hover {
+  background-color: #444;
+}
+
+.edit-btn {
+  background-color: #e0e0e0;
+  color: #222;
+}
+
+.edit-btn:hover {
+  background-color: #cfcfcf;
+}
+
+.delete-btn {
+  background-color: #d32f2f;
+  color: white;
+}
+
+.delete-btn:hover {
+  background-color: #b71c1c;
+}
+
+
+/* =========================
+   DETAIL PAGE
+========================= */
+
+.detail-container {
+  background-color: white;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  color: #6c2bd9;
+  font-size: 16px;
+  cursor: pointer;
+  margin-bottom: 30px;
+}
+
+.back-btn:hover {
+  text-decoration: underline;
+}
+
+.detail-container h1 {
+  font-size: 40px;
+  margin-bottom: 30px;
+}
+
+.detail-content {
+  border-top: 1px solid #ddd;
+  padding-top: 25px;
+}
+
+.detail-content p {
+  font-size: 18px;
+  line-height: 1.8;
+  color: #444;
+  white-space: pre-wrap;
+}
+
+
+/* =========================
+   EMPTY POSTS
+========================= */
+
+.empty-message {
+  background-color: white;
+  padding: 40px;
+  border-radius: 10px;
+  text-align: center;
+  color: #666;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 700px) {
+
+  .container {
+    padding: 25px 15px;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .header h1 {
+    font-size: 32px;
+  }
+
+  .posts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-buttons {
+    flex-direction: column;
+  }
+
+  .submit-btn,
+  .cancel-btn {
+    width: 100%;
+  }
+
+  .detail-container {
+    padding: 25px;
+  }
+
+  .detail-container h1 {
+    font-size: 30px;
+  }
+
+  .read-btn,
+  .edit-btn,
+  .delete-btn {
+    margin-top: 8px;
+  }
+}
