@@ -4,7 +4,7 @@ A full-stack React + Vite and Node.js/Express blogging application. Create, read
 
 ## Live demo
 
-[Launch Blog CMS](https://blog-cms-lilac-one.vercel.app)
+[Launch Blog CMS](https://blog-cms-lilac-one.vercel.app) <---- Click on the link for deployed demo
 
 Try creating, viewing, editing, and deleting posts directly in your browser. Use sample content only; each browser has its own demo workspace.
 
