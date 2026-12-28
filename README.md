@@ -2,6 +2,12 @@
 
 A full-stack React + Vite and Node.js/Express blogging application. Create, read, update and delete posts with a responsive interface.
 
+## Live demo
+
+[Launch Blog CMS](https://blog-cms-lilac-one.vercel.app)
+
+Try creating, viewing, editing, and deleting posts directly in your browser. Use sample content only; each browser has its own demo workspace.
+
 ## Portfolio deployment
 
 The frontend and backend share a Vercel Services deployment with /api routed to Express. Posts persist in PostgreSQL through Supabase's Data API. A random browser-generated token scopes every operation to an independent demo workspace; this is not authentication for real accounts. Do not enter private information. Clearing browser data loses your link to the workspace.
