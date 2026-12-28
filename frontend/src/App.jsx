@@ -1,5 +1,18 @@
 import { useEffect, useState } from "react";
 
+const sessionKey = "blog-demo-session";
+function apiFetch(path, options = {}) {
+  let session = localStorage.getItem(sessionKey);
+  if (!session || !/^[0-9a-f-]{36}$/i.test(session)) {
+    session = crypto.randomUUID();
+    localStorage.setItem(sessionKey, session);
+  }
+  return fetch(path, {
+    ...options,
+    headers: { ...options.headers, "X-Demo-Session": session },
+  });
+}
+
 function App() {
   // =========================
   // STATE
@@ -7,6 +20,7 @@ function App() {
 
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
 
   // Create post
   const [showForm, setShowForm] = useState(false);
@@ -28,8 +42,9 @@ function App() {
 
   const fetchPosts = () => {
     setLoading(true);
+    setLoadError("");
 
-    fetch("http://localhost:5000/api/posts")
+    apiFetch("/api/posts")
       .then((response) => {
         if (!response.ok) {
           throw new Error("Failed to fetch posts");
@@ -43,6 +58,7 @@ function App() {
       })
       .catch((error) => {
         console.error("Error fetching posts:", error);
+        setLoadError("Could not load posts. Please try again.");
         setLoading(false);
       });
   };
@@ -69,7 +85,7 @@ function App() {
 
     setError("");
 
-    fetch("http://localhost:5000/api/posts", {
+    apiFetch("/api/posts", {
       method: "POST",
 
       headers: {
@@ -132,8 +148,8 @@ function App() {
 
     setEditError("");
 
-    fetch(
-      `http://localhost:5000/api/posts/${editingPost.id}`,
+    apiFetch(
+      `/api/posts/${editingPost.id}`,
       {
         method: "PUT",
 
@@ -197,8 +213,8 @@ function App() {
       return;
     }
 
-    fetch(
-      `http://localhost:5000/api/posts/${id}`,
+    apiFetch(
+      `/api/posts/${id}`,
       {
         method: "DELETE",
       }
@@ -237,6 +253,7 @@ function App() {
       })
       .catch((error) => {
         console.error("Error deleting post:", error);
+        window.alert("Could not delete the post. Please try again.");
       });
   };
 
@@ -333,6 +350,7 @@ function App() {
             </button>
 
           </header>
+          <p>Portfolio demo — posts are saved in your own browser-linked workspace. Please use sample content only.</p>
 
 
           {/* =========================
@@ -489,7 +507,9 @@ function App() {
 
             <h2>Blog Posts</h2>
 
-            {loading ? (
+            {loadError ? (
+              <div className="empty-message"><p role="alert">{loadError}</p><button onClick={fetchPosts}>Retry</button></div>
+            ) : loading ? (
 
               <p>Loading posts...</p>
 
